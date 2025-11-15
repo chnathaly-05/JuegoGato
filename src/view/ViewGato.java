@@ -1,8 +1,11 @@
+package view;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-public class Gato {
+import controller.controllerGato;
+
+public class ViewGato {
     int boardWidth = 600;
     int boardHeight = 650;
 
@@ -19,7 +22,7 @@ public class Gato {
     boolean gameOver = false;
     int turns = 0;
 
-    Gato() {
+    public ViewGato() {
         frame.setVisible(true);
         frame.setSize(boardWidth, boardHeight);
         frame.setLocationRelativeTo(null);
@@ -113,7 +116,7 @@ public class Gato {
             return;
         }
 
-        //anti-diagonal
+        //anti diagonal
         if (tablero[0][2].getText() == tablero[1][1].getText() &&
             tablero[1][1].getText() == tablero[2][0].getText() &&
             tablero[0][2].getText() != "") {
@@ -137,12 +140,26 @@ public class Gato {
     void definirGanador(JButton tile) {
         tile.setForeground(Color.green);
         tile.setBackground(Color.gray);
-        textLabel.setText(jugadorActual + " es el ganador");
+        textLabel.setText(jugadorActual + " eres el ganador");
     }
 
     void setTie(JButton tile) {
         tile.setForeground(Color.orange);
         tile.setBackground(Color.gray);
         textLabel.setText("Gato");
+    }
+
+    public void setVisible(boolean b) {
+        throw new UnsupportedOperationException("Unimplemented method 'setVisible'");
+    }
+
+    public void setController(controllerGato controllerGato) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setController'");
+    }
+
+    public void actualizar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 }
